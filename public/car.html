@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Details - AUTO_JAM</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/styles.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; font-family: 'Segoe UI', sans-serif; padding-top: 80px; padding-bottom: 50px; }
+    .header { background: white; padding: 1rem 2rem; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); display: flex; justify-content: space-between; align-items: center; position: fixed; width: 100%; top: 0; z-index: 100; }
+    .header h1 { color: #333; display: flex; align-items: center; gap: 0.5rem; cursor: pointer; }
+    .header i { color: #667eea; }
+    .header-buttons { display: flex; gap: 1rem; align-items: center; }
+    .back-btn, .profile-icon { background: #f0f0f0; border: none; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; }
+    .back-btn:hover, .profile-icon:hover { background: #e0e0e0; }
+    .car-container { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; }
+    .car-content { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); }
+    .carousel-container { position: relative; width: 100%; background: #f0f0f0; }
+    .carousel { position: relative; width: 100%; background: #f0f0f0; overflow: hidden; aspect-ratio: 16 / 9; }
+    .carousel-image { position: absolute; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.5s ease-out; }
+    .carousel-image.active { opacity: 1; }
+    .carousel-nav { position: absolute; top: 50%; width: 100%; display: flex; justify-content: space-between; padding: 0 1rem; z-index: 10; }
+    .carousel-btn { background: rgba(0, 0, 0, 0.5); color: white; border: none; width: 50px; height: 50px; border-radius: 50%; cursor: pointer; font-size: 1.5rem; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; }
+    .carousel-btn:hover { background: rgba(0, 0, 0, 0.8); }
+    .carousel-indicators { position: absolute; bottom: 1rem; left: 50%; transform: translateX(-50%); display: flex; gap: 0.5rem; z-index: 10; }
+    .carousel-dot { width: 12px; height: 12px; border-radius: 50%; background: rgba(255, 255, 255, 0.5); cursor: pointer; transition: all 0.3s ease; border: none; }
+    .carousel-dot.active { background: rgba(255, 255, 255, 1); width: 30px; border-radius: 6px; }
+    .car-details { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; padding: 2rem; }
+    .car-info-section { display: flex; flex-direction: column; gap: 1.5rem; }
+    .car-title { font-size: 2rem; color: #333; font-weight: 700; margin-bottom: 0.5rem; }
+    .car-badge { display: inline-flex; align-items: center; gap: 0.3rem; background: #667eea; color: white; padding: 0.5rem 1rem; border-radius: 20px; width: fit-content; font-size: 0.9rem; }
+    .car-price { font-size: 2.5rem; color: #667eea; font-weight: 700; }
+    .car-specs { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .spec-item { background: #f8f9ff; padding: 1rem; border-radius: 8px; display: flex; flex-direction: column; }
+    .spec-label { color: #666; font-size: 0.9rem; margin-bottom: 0.3rem; }
+    .spec-value { color: #333; font-weight: 600; font-size: 1.1rem; }
+    .spec-icon { font-size: 1.5rem; color: #667eea; margin-bottom: 0.3rem; }
+    .car-description { background: #f8f9ff; padding: 1.5rem; border-radius: 8px; border-left: 4px solid #667eea; }
+    .car-description h3 { color: #333; margin-bottom: 0.5rem; }
+    .car-description p { color: #666; line-height: 1.6; }
+    .contact-section { background: white; padding: 1.5rem; border-radius: 8px; border: 2px solid #667eea; }
+    .contact-section h3 { color: #333; margin-bottom: 1rem; }
+    .contact-info { display: flex; flex-direction: column; gap: 0.75rem; }
+    .contact-item { display: flex; align-items: center; gap: 1rem; }
+    .contact-item i { color: #667eea; font-size: 1.2rem; width: 30px; }
+    .contact-item span { color: #333; }
+    .contact-btn { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-top: 1rem; width: 100%; }
+    .contact-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4); }
+    .image-thumbnails { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 0.5rem; margin-top: 1rem; }
+    .thumbnail { width: 100%; aspect-ratio: 1; border: 2px solid #e0e0e0; border-radius: 8px; overflow: hidden; cursor: pointer; transition: all 0.3s ease; }
+    .thumbnail img { width: 100%; height: 100%; object-fit: cover; }
+    .thumbnail:hover { border-color: #667eea; }
+    .thumbnail.active { border-color: #667eea; box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2); }
+    .loading { text-align: center; padding: 4rem 2rem; color: white; }
+    .loading i { font-size: 3rem; animation: spin 1s linear infinite; margin-bottom: 1rem; }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .error-message { background: #ffebee; color: #d32f2f; padding: 2rem; border-radius: 12px; text-align: center; }
+    @media (max-width: 768px) {
+      .car-details { grid-template-columns: 1fr; }
+      .car-title { font-size: 1.5rem; }
+      .car-price { font-size: 1.8rem; }
+      .car-specs { grid-template-columns: 1fr; }
+      .carousel-btn { width: 40px; height: 40px; font-size: 1.2rem; }
+      .header { flex-direction: column; gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <div class="header">
+    <h1 onclick="window.location.href='/'"><i class="fas fa-car"></i> AUTO_JAM</h1>
+    <div class="header-buttons">
+      <button class="back-btn" onclick="window.history.back()"><i class="fas fa-arrow-left"></i> Back</button>
+      <button class="profile-icon" onclick="toggleProfile()"><i class="fas fa-user-circle"></i></button>
+    </div>
+  </div>
+
+  <!-- Car Container -->
+  <div class="car-container">
+    <div id="loadingContainer" class="loading">
+      <i class="fas fa-spinner"></i>
+      <p>Loading car details...</p>
+    </div>
+
+    <div id="carContent" class="car-content" style="display: none;">
+      <!-- Carousel -->
+      <div class="carousel-container">
+        <div class="carousel" id="carousel">
+          <!-- Images will be added here -->
+        </div>
+        <div class="carousel-nav" id="carouselNav">
+          <button class="carousel-btn" onclick="previousImage()"><i class="fas fa-chevron-left"></i></button>
+          <button class="carousel-btn" onclick="nextImage()"><i class="fas fa-chevron-right"></i></button>
+        </div>
+        <div class="carousel-indicators" id="carouselDots"></div>
+        <div class="image-thumbnails" id="thumbnails"></div>
+      </div>
+
+      <!-- Car Details -->
+      <div class="car-details">
+        <div class="car-info-section">
+          <div>
+            <div class="car-badge" id="carBadge"></div>
+            <h1 class="car-title" id="carTitle"></h1>
+            <div class="car-price" id="carPrice"></div>
+          </div>
+
+          <div class="car-specs" id="carSpecs"></div>
+
+          <div class="car-description">
+            <h3>Description</h3>
+            <p id="carDescription"></p>
+          </div>
+        </div>
+
+        <!-- Contact Section -->
+        <div class="contact-section">
+          <h3><i class="fas fa-phone"></i> Contact Seller</h3>
+          <div class="contact-info">
+            <div class="contact-item">
+              <i class="fas fa-phone"></i>
+              <span id="carPhone"></span>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-envelope"></i>
+              <span id="carEmail"></span>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <span id="carLocation"></span>
+            </div>
+          </div>
+          <button class="contact-btn" onclick="callSeller()">
+            <i class="fas fa-phone"></i> Call Seller
+          </button>
+          <button class="contact-btn" onclick="emailSeller()" style="background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%); margin-top: 0.5rem;">
+            <i class="fas fa-envelope"></i> Email Seller
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="errorContainer" style="display: none;">
+      <div class="error-message">
+        <i class="fas fa-exclamation-circle" style="font-size: 2rem; margin-bottom: 0.5rem; display: block;"></i>
+        <p id="errorMessage"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = 'http://localhost:3000/api';
+    let currentCar = null;
+    let currentImageIndex = 0;
+    let carImages = [];
+
+    // Get car ID from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const carId = urlParams.get('id');
+
+    if (!carId) {
+      showError('Car ID not found');
+    } else {
+      loadCarDetails();
+    }
+
+    async function loadCarDetails() {
+      try {
+        const response = await fetch(`${API_BASE}/cars/${carId}`);
+        if (!response.ok) throw new Error('Car not found');
+        
+        currentCar = await response.json();
+        carImages = currentCar.images || [];
+        
+        displayCarDetails();
+        document.getElementById('loadingContainer').style.display = 'none';
+        document.getElementById('carContent').style.display = 'block';
+      } catch (error) {
+        console.error('Error:', error);
+        showError('Failed to load car details');
+      }
+    }
+
+    function displayCarDetails() {
+      // Set carousel images
+      const carousel = document.getElementById('carousel');
+      carousel.innerHTML = carImages.map((img, i) => 
+        `<img src="${img.imageUrl}" alt="Car image ${i + 1}" class="carousel-image ${i === 0 ? 'active' : ''}" onerror="this.src='/uploads/default.jpg'">
+      `).join('');
+
+      // Set dots
+      const dotsContainer = document.getElementById('carouselDots');
+      dotsContainer.innerHTML = carImages.map((_, i) => 
+        `<button class="carousel-dot ${i === 0 ? 'active' : ''}" onclick="goToImage(${i})"></button>`
+      ).join('');
+
+      // Set thumbnails
+      const thumbnails = document.getElementById('thumbnails');
+      thumbnails.innerHTML = carImages.map((img, i) => 
+        `<div class="thumbnail ${i === 0 ? 'active' : ''}" onclick="goToImage(${i})">
+          <img src="${img.imageUrl}" alt="Thumbnail ${i + 1}" onerror="this.src='/uploads/default.jpg'">
+        </div>`
+      ).join('');
+
+      // Set car info
+      document.getElementById('carBadge').innerHTML = `${currentCar.brand} • ${currentCar.year}`;
+      document.getElementById('carTitle').textContent = currentCar.name;
+      document.getElementById('carPrice').textContent = `$${currentCar.price.toLocaleString()}`;
+      document.getElementById('carDescription').textContent = currentCar.description;
+      document.getElementById('carPhone').textContent = currentCar.phone;
+      document.getElementById('carEmail').textContent = currentCar.email;
+      document.getElementById('carLocation').textContent = currentCar.location;
+
+      // Set specs
+      document.getElementById('carSpecs').innerHTML = `
+        <div class="spec-item">
+          <div class="spec-icon"><i class="fas fa-cube"></i></div>
+          <div class="spec-label">Year</div>
+          <div class="spec-value">${currentCar.year}</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-icon"><i class="fas fa-gauge-high"></i></div>
+          <div class="spec-label">Mileage</div>
+          <div class="spec-value">${currentCar.mileage} km</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div class="spec-label">Location</div>
+          <div class="spec-value">${currentCar.location}</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-icon"><i class="fas fa-images"></i></div>
+          <div class="spec-label">Images</div>
+          <div class="spec-value">${carImages.length} photos</div>
+        </div>
+      `;
+    }
+
+    function nextImage() {
+      currentImageIndex = (currentImageIndex + 1) % carImages.length;
+      updateCarousel();
+    }
+
+    function previousImage() {
+      currentImageIndex = (currentImageIndex - 1 + carImages.length) % carImages.length;
+      updateCarousel();
+    }
+
+    function goToImage(index) {
+      currentImageIndex = index;
+      updateCarousel();
+    }
+
+    function updateCarousel() {
+      document.querySelectorAll('.carousel-image').forEach((img, i) => {
+        img.classList.toggle('active', i === currentImageIndex);
+      });
+      document.querySelectorAll('.carousel-dot').forEach((dot, i) => {
+        dot.classList.toggle('active', i === currentImageIndex);
+      });
+      document.querySelectorAll('.thumbnail').forEach((thumb, i) => {
+        thumb.classList.toggle('active', i === currentImageIndex);
+      });
+    }
+
+    function callSeller() {
+      window.location.href = `tel:${currentCar.phone}`;
+    }
+
+    function emailSeller() {
+      window.location.href = `mailto:${currentCar.email}?subject=Interested in ${currentCar.name}`;
+    }
+
+    function toggleProfile() {
+      const authToken = localStorage.getItem('authToken');
+      if (authToken) {
+        if (confirm('Go to admin panel?')) {
+          window.location.href = '/admin.html';
+        }
+      } else {
+        window.location.href = '/login.html';
+      }
+    }
+
+    function showError(message) {
+      document.getElementById('loadingContainer').style.display = 'none';
+      document.getElementById('errorContainer').style.display = 'block';
+      document.getElementById('errorMessage').textContent = message;
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') nextImage();
+      if (e.key === 'ArrowLeft') previousImage();
+    });
+  </script>
+</body>
+</html>

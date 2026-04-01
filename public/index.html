@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AUTO_JAM </title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <!-- Navigation Header -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <!-- Logo -->
+      <div class="navbar-logo">
+        <i class="fas fa-car"></i> AUTO_JAM official  ✅
+      </div>
+
+      <!-- Menu Toggle Button for Mobile -->
+      <div class="menu-toggle" id="menuToggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <!-- Navigation Menu -->
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#home" class="nav-link">Home</a></li>
+        <li><a href="#cars" class="nav-link" onclick="scrollToCars(event)">Automobillar</a></li>
+        <li><a href="#about" class="nav-link">Biz haqimizda</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <!-- Profile Dropdown -->
+      <div class="profile-section">
+        <a href="/login.html" class="login-btn" id="loginNavBtn">
+          <i class="fas fa-sign-in-alt"></i> Login
+        </a>
+        <div class="profile-icon" id="profileIcon" role="button" aria-haspopup="true" aria-expanded="false" aria-controls="profileDropdown" onclick="handleProfileIconClick(event)">
+          <i class="fas fa-user-circle"></i>
+        </div>
+        <div class="profile-dropdown" id="profileDropdown" aria-hidden="true">
+          <div class="profile-header" id="profileHeader">
+            <p id="userName">Login Required</p>
+            <small id="userEmail">Sign in to continue</small>
+          </div>
+          <div class="dropdown-divider"></div>
+          <div id="adminPanel" class="admin-panel" style="display: none;">
+            <a href="#" onclick="showAdminPanel(event)" class="dropdown-link admin-link">
+              <i class="fas fa-tachometer-alt"></i> Admin Panel
+            </a>
+          </div>
+          <a href="#" id="favoritesLink" class="dropdown-link" onclick="showFavoritesModal(event)">
+            <i class="fas fa-heart"></i> My Favorites
+          </a>
+          <a href="#" id="loginBtn" class="dropdown-link">
+            <i class="fas fa-user"></i> My Profile
+          </a>
+          <a href="#" id="logoutBtn" class="dropdown-link danger-action" style="display: none;">
+            <i class="fas fa-sign-out-alt"></i> Logout
+          </a>
+          <a href="#settings" id="settingsLink" class="dropdown-link admin-link" style="display: none;">
+            <i class="fas fa-cog"></i> Settings
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>Welcome to <span class="brand-text">AUTO_JAM</span></h1>
+      <p>Premium Car Marketplace | Trusted by Thousands</p>
+      <button class="cta-button" onclick="scrollToCars(event)">
+        Browse Cars <i class="fas fa-arrow-right"></i>
+      </button>
+    </div>
+  </section>
+
+  <!-- Statistics Section -->
+  <section class="statistics-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="fas fa-car"></i>
+          </div>
+          <div class="stat-content">
+            <h3 class="stat-number" data-target="1200">50+</h3>
+            <p class="stat-label">Cars Available</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="fas fa-users"></i>
+          </div>
+          <div class="stat-content">
+            <h3 class="stat-number" data-target="500">2500+</h3>
+            <p class="stat-label">Happy Clients</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="fas fa-star"></i>
+          </div>
+          <div class="stat-content">
+            <h3 class="stat-number" data-target="4.9">5.0</h3>
+            <p class="stat-label">Star Rating</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="fas fa-thumbs-up"></i>
+          </div>
+          <div class="stat-content">
+            <h3 class="stat-number" data-target="98">85%</h3>
+            <p class="stat-label">% Satisfaction</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="search-section">
+    <div class="search-container">
+      <div class="search-wrapper">
+        <input 
+          type="text" 
+          id="searchInput" 
+          placeholder="Search by brand, model, or price..." 
+          class="search-bar"
+        >
+        <button class="search-btn" onclick="filterCars()">
+          <i class="fas fa-search"></i> Search
+        </button>
+      </div>
+
+      <!-- Advanced Filters -->
+      <div class="advanced-filters">
+        <button class="filter-toggle-btn" onclick="toggleAdvancedFilters()">
+          <i class="fas fa-sliders-h"></i> Advanced Filters
+        </button>
+        
+        <div class="filters-panel" id="filtersPanel" style="display: none;">
+          <div class="filter-group">
+            <label for="brandFilter">Brand</label>
+            <select id="brandFilter" onchange="filterCars()">
+              <option value="">All Brands</option>
+              <option value="Toyota">Toyota</option>
+              <option value="BMW">BMW</option>
+              <option value="Mercedes">Mercedes</option>
+              <option value="Audi">Audi</option>
+              <option value="Volkswagen">Volkswagen</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="priceMin">Price Range (USD)</label>
+            <div class="price-inputs">
+              <input type="number" id="priceMin" placeholder="Min" onchange="filterCars()">
+              <span>-</span>
+              <input type="number" id="priceMax" placeholder="Max" onchange="filterCars()">
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label for="yearFilter">Year</label>
+            <div class="year-inputs">
+              <input type="number" id="yearMin" placeholder="Min Year" onchange="filterCars()">
+              <span>-</span>
+              <input type="number" id="yearMax" placeholder="Max Year" onchange="filterCars()">
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label for="mileageMax">Max Mileage (km)</label>
+            <input type="number" id="mileageMax" placeholder="Max Mileage" onchange="filterCars()">
+          </div>
+
+          <button class="btn-secondary" onclick="resetFilters()">Reset Filters</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cars Section -->
+  <section class="cars-section" id="cars">
+    <div class="container">
+      <div class="section-header">
+        <h2>Automobillar</h2>
+        <p>Discover our premium collection of vehicles</p>
+      </div>
+
+    <div id="carsGrid" class="cars-grid">
+      </div>
+
+      <!-- Pagination Controls -->
+      <div id="paginationControls" style="margin-top: 2rem;"></div>
+
+      <!-- Add Car Button for Admins -->
+      <div id="adminAddCarContainer" style="display: none;" class="admin-action-container">
+        <button class="btn-primary btn-lg" onclick="showAddCarModal()">
+          <i class="fas fa-plus"></i> Add New Car
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about-section" id="about">
+    <div class="container">
+      <div class="section-header">
+        <h2>Biz haqimizda</h2>
+        <p>About Our Professional Team & Experience</p>
+      </div>
+
+      <div class="about-grid">
+        <!-- Experience Card -->
+        <div class="about-card">
+          <div class="card-icon">
+            <i class="fas fa-calendar-alt"></i>
+          </div>
+          <h3>20 Yillik Tajriba</h3>
+          <p>Avtomobil sanoatida 15 yildan ortiq tajribaga ega bo‘lgan holda, biz yuqori sifat va mijozlar mamnuniyati bo‘yicha mustahkam obro‘ qozonganmiz. Bizning tajribamiz sizga eng yaxshi qiymat va sifatni taqdim etishni ta’minlaydi. 🚗✨</p>
+        </div>
+
+        <!-- Professional Team Card -->
+        <div class="about-card">
+          <div class="card-icon">
+            <i class="fas fa-users"></i>
+          </div>
+          <h3>Aprofisionallar</h3>
+          <p>Our team of highly trained professionals is dedicated to providing exceptional service. Each member brings specialized expertise to ensure your experience is seamless.</p>
+        </div>
+
+        <!-- Contact Info Card -->
+        <div class="about-card">
+          <div class="card-icon">
+            <i class="fas fa-phone"></i>
+          </div>
+          <h3>Contact Information</h3>
+          <p><strong>Phone:</strong> +998 (20)-010-77-40</p>
+          <p><strong>Email:</strong> yeezyss13@gmail.com</p>
+          <p><strong>Address:</strong> Tashkent, Uzbekistan</p>
+        </div>
+      </div>
+
+      <!-- Team Grid -->
+      <div class="team-section">
+        <h3>Our Professional Team</h3>
+        <div class="team-grid">
+          <div class="team-member">
+            <div class="member-avatar">
+              <i class="fas fa-user"></i>
+            </div>
+            <h4>Sarvar Muhammadov</h4>
+            <p>CEO & Founder</p>
+          </div>
+          <div class="team-member">
+            <div class="member-avatar">
+              <i class="fas fa-user"></i>
+            </div>
+            <h4>Dilora Karimova</h4>
+            <p>Head of Sales</p>
+          </div>
+          <div class="team-member">
+            <div class="member-avatar">
+              <i class="fas fa-user"></i>
+            </div>
+            <h4>Rustam Alimov</h4>
+            <p>Mechanic Expert</p>
+          </div>
+          <div class="team-member">
+            <div class="member-avatar">
+              <i class="fas fa-user"></i>
+            </div>
+            <h4>Nazira Ibragimova</h4>
+            <p>Customer Support</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <h2>Get In Touch</h2>
+        <p>Contact us for inquiries and support</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3>Contact Details</h3>
+          <div class="contact-item">
+            <i class="fas fa-phone"></i>
+            <div>
+              <h4>Phone</h4>
+              <p><a href="tel:+998200107740">+998 (20) 010-77-40</a></p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <div>
+              <h4>Email</h4>
+              <p><a href="mailto:yeezyss13@gmail.com">yeezyss13@gmail.com</a></p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <div>
+              <h4>Location</h4>
+              <p>Tashkent, Uzbekistan</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-clock"></i>
+            <div>
+              <h4>Business Hours</h4>
+              <p>Mon - Fri: 9:00 AM - 6:00 PM<br>Sat: 10:00 AM - 4:00 PM</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="social-links-section">
+          <h3>Follow Us</h3>
+          <div class="social-links">
+            <a href="https://www.instagram.com/auto_jam.uz" target="_blank" class="social-link instagram">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://www.facebook.com/Autojam.uz" target="_blank" class="social-link facebook">
+              <i class="fab fa-facebook"></i>
+            </a>
+            <a href="https://t.me/auto_jam_Official" target="_blank" class="social-link telegram">
+              <i class="fab fa-telegram"></i>
+            </a>
+            <a href="https://youtube.com" target="_blank" class="social-link youtube">
+              <i class="fab fa-youtube"></i>
+            </a>
+          </div>
+          <p class="social-text">Join our community and stay updated with latest offers and news</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>AUTO_JAM</h4>
+          <p>Premium Car Marketplace with 20+ years of experience</p>
+        </div>
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#cars">Cars</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Follow Us</h4>
+          <div class="footer-social">
+            <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+            <a href="https://telegram.org" target="_blank"><i class="fab fa-telegram"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; Established 2005 AUTO_JAM. All rights reserved. | Premium Car Marketplace</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Login Modal -->
+  <div class="modal" id="loginModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Admin Login</h2>
+        <button class="close-btn" onclick="closeLoginModal()">&times;</button>
+      </div>
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" required placeholder="admin@autojam.uz">
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" required placeholder="Enter your password">
+        </div>
+        <button type="submit" class="btn-primary btn-block">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Panel Modal -->
+  <div class="modal" id="adminPanelModal">
+    <div class="modal-content modal-large">
+      <div class="modal-header">
+        <h2>Admin Panel</h2>
+        <button class="close-btn" onclick="closeAdminPanel()">&times;</button>
+      </div>
+      <div class="admin-panel-content">
+        <div class="admin-tabs">
+          <button class="admin-tab-btn active" onclick="showAdminTab('add')">Add Car</button>
+          <button class="admin-tab-btn" onclick="showAdminTab('manage')">Manage Cars</button>
+        </div>
+
+        <!-- Add Car Tab -->
+        <div id="addCarTab" class="admin-tab-content active">
+          <form id="adminCarForm" onsubmit="handleAddCar(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="adminCarName">Car Name/Model</label>
+                <input type="text" id="adminCarName" required placeholder="e.g., Toyota Camry 2020">
+              </div>
+              <div class="form-group">
+                <label for="adminCarBrand">Brand</label>
+                <input type="text" id="adminCarBrand" required placeholder="e.g., Toyota">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="adminCarYear">Year</label>
+                <input type="number" id="adminCarYear" required placeholder="2020">
+              </div>
+              <div class="form-group">
+                <label for="adminCarPrice">Price (USD)</label>
+                <input type="number" id="adminCarPrice" required placeholder="25000">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="adminCarMileage">Yurgan masofasi (km)</label>
+                <input type="number" id="adminCarMileage" required placeholder="50000">
+              </div>
+              <div class="form-group">
+                <label for="adminCarPhone">Phone Number</label>
+                <input type="tel" id="adminCarPhone" required placeholder="+998 XX XXX XX XX">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="adminCarAddress">Address/Location</label>
+              <input type="text" id="adminCarAddress" required placeholder="Tashkent, Uzbekistan">
+            </div>
+
+            <div class="form-group">
+              <label for="adminCarDescription">Description</label>
+              <textarea id="adminCarDescription" required placeholder="Describe the car..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="adminCarImage">Car Image URL</label>
+              <input type="url" id="adminCarImage" required placeholder="https://example.com/image.jpg">
+            </div>
+
+            <button type="submit" class="btn-primary btn-block">Add Car</button>
+          </form>
+        </div>
+
+        <!-- Manage Cars Tab -->
+        <div id="manageCarsTab" class="admin-tab-content" style="display: none;">
+          <div id="adminCarsList" class="admin-cars-list">
+            <p>Loading cars...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Favorites Modal -->
+  <div class="modal" id="favoritesModal">
+    <div class="modal-content modal-large">
+      <div class="modal-header">
+        <h2>My Favorites</h2>
+        <button class="close-btn" onclick="closeFavoritesModal()">&times;</button>
+      </div>
+      <div id="favoritesList" class="favorites-grid">
+        <p style="grid-column: 1/-1; text-align: center;">No favorites yet</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add/Edit Car Modal -->
+  <div class="modal" id="carModal">
+    <div class="modal-content modal-large">
+      <div class="modal-header">
+        <h2 id="carModalTitle">Add New Car</h2>
+        <button class="close-btn" onclick="closeCarModal()">&times;</button>
+      </div>
+      <form id="carForm" onsubmit="handleAddCar(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="carName">Car Name</label>
+            <input type="text" id="carName" required placeholder="e.g., Toyota Camry 2020">
+          </div>
+          <div class="form-group">
+            <label for="carBrand">Brand</label>
+            <input type="text" id="carBrand" required placeholder="e.g., Toyota">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="carYear">Year</label>
+            <input type="number" id="carYear" required placeholder="2020">
+          </div>
+          <div class="form-group">
+            <label for="carPrice">Price (USD)</label>
+            <input type="number" id="carPrice" required placeholder="25000">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="carMileage">Yurgan masofasi (km)</label>
+          <input type="number" id="carMileage" required placeholder="50000">
+        </div>
+        <div class="form-group">
+          <label for="carDescription">Description</label>
+          <textarea id="carDescription" required placeholder="Describe the car..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="carImage">Image URL</label>
+          <input type="url" id="carImage" placeholder="https://example.com/image.jpg">
+        </div>
+        <button type="submit" class="btn-primary btn-block">Save Car</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Car Detail Modal -->
+  <div class="modal" id="carDetailModal">
+    <div class="modal-content modal-large">
+      <div class="modal-header">
+        <h2 id="detailCarName">Car Details</h2>
+        <button class="close-btn" onclick="closeCarDetailModal()">&times;</button>
+      </div>
+      <div class="car-detail-content">
+        <img id="detailCarImage" src="" alt="Car" class="detail-image">
+        <div class="detail-info">
+          <div class="detail-row">
+            <span class="label">Brand:</span>
+            <span id="detailCarBrand" class="value"></span>
+          </div>
+          <div class="detail-row">
+            <span class="label">Year:</span>
+            <span id="detailCarYear" class="value"></span>
+          </div>
+          <div class="detail-row">
+            <span class="label">Price:</span>
+            <span id="detailCarPrice" class="value price-highlight"></span>
+          </div>
+          <div class="detail-row">
+            <span class="label">Yurgan masofasi:</span>
+            <span id="detailCarMileage" class="value"></span>
+          </div>
+          <div class="detail-section">
+            <h4>Description</h4>
+            <p id="detailCarDescription"></p>
+          </div>
+          <div id="adminActions" class="admin-actions" style="display: none;">
+            <button class="btn-warning" id="editCarBtn">
+              <i class="fas fa-edit"></i> Edit
+            </button>
+            <button class="btn-danger" id="deleteCarBtn">
+              <i class="fas fa-trash"></i> Delete
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

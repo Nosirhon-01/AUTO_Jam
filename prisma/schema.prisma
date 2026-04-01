@@ -1,0 +1,52 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Admin {
+  id        Int     @id @default(autoincrement())
+  email     String  @unique
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("admins")
+}
+
+model Car {
+  id          Int       @id @default(autoincrement())
+  name        String
+  brand       String
+  price       Float
+  year        Int
+  mileage     Int?
+  fuelType    String?   // Petrol, Diesel, Electric, Hybrid
+  transmission String?  // Manual, Automatic
+  description String
+  phone       String
+  email       String
+  location    String
+  status      String    @default("NEW")  // NEW, TOP, SOLD
+  images      CarImage[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@map("cars")
+}
+
+model CarImage {
+  id        Int     @id @default(autoincrement())
+  carId     Int
+  car       Car     @relation(fields: [carId], references: [id], onDelete: Cascade)
+  imageUrl  String
+  caption   String?
+  order     Int     @default(0)
+  createdAt DateTime @default(now())
+
+  @@map("car_images")
+}
+
